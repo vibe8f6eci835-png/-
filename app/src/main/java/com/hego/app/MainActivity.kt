@@ -32,21 +32,38 @@ import androidx.compose.ui.unit.sp
 
 data class GameItem(val name: String, val count: String, val color: Color, val icon: ImageVector)
 data class RoomItem(val title: String, val users: String, val tag: String, val country: String)
-private val DeepOrange = androidx.compose.ui.graphics.Color(0xFFFF5722)
-private val White70 = androidx.compose.ui.graphics.Color(0xB3FFFFFF)
+val DeepOrange = androidx.compose.ui.graphics.Color(0xFFFF5722)
+val White70 = androidx.compose.ui.graphics.Color(0xB3FFFFFF)
 
 @androidx.compose.runtime.Composable
-private fun ListTile(
+fun ListTile(
     title: String,
     subtitle: String? = null,
+    leading: (@androidx.compose.runtime.Composable () -> Unit)? = null,
+    trailing: (@androidx.compose.runtime.Composable () -> Unit)? = null,
     modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier
 ) {
-    androidx.compose.foundation.layout.Column(modifier = modifier) {
-        androidx.compose.material3.Text(text = title)
-        if (subtitle != null) {
-            androidx.compose.material3.Text(text = subtitle)
+    androidx.compose.foundation.layout.Row(
+        modifier = modifier,
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+    ) {
+        if (leading != null) {
+            leading()
+        }
+        androidx.compose.foundation.layout.Column(
+            modifier = androidx.compose.ui.Modifier.weight(1f)
+        ) {
+            androidx.compose.material3.Text(text = title)
+            if (subtitle != null) {
+                androidx.compose.material3.Text(text = subtitle)
+            }
+        }
+        if (trailing != null) {
+            trailing()
         }
     }
+}
+
 }
 
 
