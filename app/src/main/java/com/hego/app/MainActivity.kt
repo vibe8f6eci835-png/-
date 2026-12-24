@@ -33,12 +33,13 @@ import androidx.compose.ui.unit.sp
 data class GameItem(val name: String, val count: String, val color: Color, val icon: ImageVector)
 data class RoomItem(val title: String, val users: String, val tag: String, val country: String)
 val DeepOrange = androidx.compose.ui.graphics.Color(0xFFFF5722)
+
 val White70 = androidx.compose.ui.graphics.Color(0xB3FFFFFF)
 
 @androidx.compose.runtime.Composable
 fun ListTile(
-    title: String,
-    subtitle: String? = null,
+    title: @androidx.compose.runtime.Composable () -> Unit,
+    subtitle: (@androidx.compose.runtime.Composable () -> Unit)? = null,
     leading: (@androidx.compose.runtime.Composable () -> Unit)? = null,
     trailing: (@androidx.compose.runtime.Composable () -> Unit)? = null,
     modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier
@@ -53,13 +54,17 @@ fun ListTile(
         androidx.compose.foundation.layout.Column(
             modifier = androidx.compose.ui.Modifier.weight(1f)
         ) {
-            androidx.compose.material3.Text(text = title)
+            title()
             if (subtitle != null) {
-                androidx.compose.material3.Text(text = subtitle)
+                subtitle()
             }
         }
         if (trailing != null) {
             trailing()
+        }
+    }
+}
+
         }
     }
 }
